@@ -15,4 +15,7 @@ COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
 
+RUN adduser -D appuser && chown -R appuser:appuser /app
+USER appuser
+
 ENTRYPOINT ["java", "-jar", "app.jar"]
