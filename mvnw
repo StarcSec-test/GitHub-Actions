@@ -31,7 +31,7 @@ set -euf
 
 
 # OS specific support. 
-native_path() { printf %s\\n "$1"; }
+native_path() { printf %s\n "$1"; }
 case "$(uname)" in
 CYGWIN* | MINGW*)
   [ -z "${JAVA_HOME-}" ] || JAVA_HOME="$(cygpath --unix "$JAVA_HOME")"
@@ -80,11 +80,11 @@ set_java_home() {
 hash_string() {
   str="${1:-}" h=0
   while [ -n "$str" ]; do
-    char="${str%"${str#?}"}"
-    h=$(((h * 31 + $(LC_CTYPE=C printf %d "'$char")) % 4294967296))
+    char="${str%"""${str#?}""}""
+    h=$(((h * 31 + $(LC_CTYPE=C printf %d "'"\$char"'")) % 4294967296))
     str="${str#?}"
   done
-  printf %x\\n $h
+  printf %x\\n "$h"
 }
 
 verbose() { :; }
@@ -185,6 +185,7 @@ __MVNW_QUIET_WGET=--quiet __MVNW_QUIET_CURL=--silent __MVNW_QUIET_UNZIP=-q __MVN
 
 # normalize http auth
 case "${MVNW_PASSWORD:+has-password}" in
+
 '') MVNW_USERNAME='' MVNW_PASSWORD='' ;;
 has-password) [ -n "${MVNW_USERNAME-}" ] || MVNW_USERNAME='' MVNW_PASSWORD='' ;;
 esac
